@@ -286,7 +286,7 @@ def history():
                              point(t("制度と法律", "Law and institutions"), t("DAOの法的な位置づけや、知財とトークンの扱いが定まっていない。", "The legal status of DAOs, and how to treat IP and tokens, remain unsettled.")),
                              point(t("研究成果の実証", "Proof of results"), t("規模は従来の研究資金に比べて小さく、臨床での成果はこれから問われる。", "The scale is small next to conventional funding, and clinical results are yet to be proven."))])
                   + links((t("参考：P05「Decentralized Science in Biomedicine」（英語、2025年）", "Source: P05, Decentralized Science in Biomedicine (2025)"), "https://www.p05.org/decentralized-science-in-biomedicine-trials-tokens-and-tribulations/"))), "soft"),
-        sec(h2(t("背景にある考え", "Ideas behind our work")) + cols(3, [
+        sec(h2(t("DeSci Tokyoの<br>背景にある考え", "Ideas behind DeSci Tokyo")) + cols(3, [
             point(t("公共財とコモンズ", "Public goods and the commons"), t("科学の知識を社会の共有財産として捉え、支える資金がめぐり続ける仕組みを考える。Funding the Commonsとの連携の土台です。", "We see scientific knowledge as shared wealth and look for ways to keep funding it. This is the basis of our work with Funding the Commons.")),
             point(t("Plurality（多元性）", "Plurality"), t("グレン・ワイルやオードリー・タンが提唱。違いを超えて協力するために技術を使うという考え方です。", "Proposed by Glen Weyl and Audrey Tang: using technology to cooperate across difference.")),
             point(t("なめらかな社会", "The smooth society"), t("鈴木健の『なめらかな社会とその敵』による、分断をやわらげる社会の構想。Pluralityと多くの問題意識を共有しています。", "A vision of a society that softens divisions, from Ken Suzuki’s book Nameraka na shakai to sono teki. It shares many concerns with Plurality."))])
