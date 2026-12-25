@@ -60,7 +60,7 @@ def home():
     reports = [("2026.02.27", "日本のDeSciコミュニティ37名への調査を論文として公開", 4907), ("2024.04.30", "支援者とのオンラインミートアップを開催", 3654),
                ("2024.03.01", "『情報の科学と技術』にDeSci Tokyoの役割を寄稿", 3518), ("2023.12.28", "2023年の活動報告", 3389), ("2023.11.25", "DeSci Labsとのイベントを開催", 3326)]
     return "".join([
-        '<section><div class="wrap stack g20" style="padding-block:72px 96px"><h1 class="t1">科学を分散化し、<br>人類の知を広げる。</h1><p class="lead muted" lang="en">DeSci Tokyo pushes the boundaries of human knowledge by decentralizing science.</p></div></section>',
+        '<section><div class="wrap stack g20" style="padding-block:72px 96px"><h1 class="t1">分散した科学で、<br>知を豊かにする。</h1><p class="lead muted" lang="en">DeSci Tokyo pushes the boundaries of human knowledge by decentralizing science.</p></div></section>',
         sec(bar(f'<div class="stack g12">{kick("YouTube")}{h2("最新動画")}</div>', btn("チャンネルを見る", YT + "@descitokyo"))
             + f'<a class="feature" href="{watch("DCXE1KDsabY")}"><img src="{thumb("DCXE1KDsabY")}" alt=""><div><span class="tag">最新</span><h3 class="t3">計算資源の集中が招く研究危機</h3><p class="muted">自然哲学者・スマートニュース創業者の鈴木健さんに聞く、巨大資本の独占と科学のこれから（前編）</p></div></a>'
             + cols(4, [card("MFUoskoEvgc", "1万台のロボットが研究を代行する時代", "神田元紀（東京科学大学）前編"), card("FvyRls2B1Wg", "AIとロボットによる「科学の自動化と民主化」", "神田元紀（東京科学大学）後編"),
@@ -239,7 +239,7 @@ def page(path, title, desc, body):
     out.write_text(html.replace("{r}", root), encoding="utf-8")
 
 
-page("", "DeSci Tokyo", "科学を分散化し、人類の知を広げる。DeSci Tokyoの公式サイト。", home())
+page("", "DeSci Tokyo", "分散した科学で、知を豊かにする。DeSci Tokyoの公式サイト。", home())
 page(FTC, "Funding the Commons Tokyo 開催レポート | DeSci Tokyo", "Funding the CommonsとDeSci Tokyoが共同開催した2日間の記録。", ftc())
 page(CONF, "DeSci Tokyo Conference 2023 | DeSci Tokyo", "2023年4月に東京・渋谷で開いたカンファレンスの講演動画と記録。", conf())
 page(HIST, "DeSciとDeSci Tokyoの歩み | DeSci Tokyo", "分散型科学（DeSci）の流れと、DeSci Tokyoの取り組みの年表。", history())
