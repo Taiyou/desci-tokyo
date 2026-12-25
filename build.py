@@ -374,3 +374,15 @@ for LANG in ("ja", "en"):
     page(FTC, t("Funding the Commons Tokyo 開催レポート | DeSci Tokyo", "Funding the Commons Tokyo report | DeSci Tokyo"), t("Funding the CommonsとDeSci Tokyoが共同開催した2日間の記録。", "Two days organized together by Funding the Commons and DeSci Tokyo."), ftc())
     page(CONF, "DeSci Tokyo Conference 2023 | DeSci Tokyo", t("2023年4月に東京・渋谷で開いたカンファレンスの講演動画と記録。", "Talks and records from the April 2023 conference in Shibuya, Tokyo."), conf())
     page(HIST, t("DeSciとDeSci Tokyoの歩み | DeSci Tokyo", "The story of DeSci and DeSci Tokyo | DeSci Tokyo"), t("分散型科学（DeSci）の流れと、DeSci Tokyoの取り組みの年表。", "A timeline of decentralized science and the work of DeSci Tokyo."), history())
+
+
+def redirect(old, new):
+    """以前の公式サイトの URL から、対応する新しいページへ送る。"""
+    out = ROOT / old / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><title>DeSci Tokyo</title><meta name="robots" content="noindex">\n'
+                   f'<meta http-equiv="refresh" content="0; url=../{new}/"></head><body><p><a href="../{new}/">DeSci Tokyo</a></p></body></html>\n', encoding="utf-8")
+
+
+redirect("desci-ftc-tokyo", "en/" + EN_DIR[FTC])
+redirect("descitokyo2023", CONF)
