@@ -6,6 +6,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+SITE = "https://desci-tokyo.jp/"
 YT = "https://www.youtube.com/"
 FTC, CONF, HIST, MISSION = "desci-ftc-tokyo-ja", "descitokyo-conference-2023", "desci-history", "mission"
 EN_DIR = {FTC: "ftc-tokyo-2024", CONF: "conference-2023", HIST: "history", MISSION: "mission", "": ""}
@@ -344,12 +345,12 @@ def page(path, title, desc, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="{{r}}assets/favicon.png">
-<link rel="alternate" hreflang="ja" href="{{r}}{out_ja}">
-<link rel="alternate" hreflang="en" href="{{r}}{out_en}">
+<link rel="canonical" href="{SITE}{here}">
+<link rel="alternate" hreflang="ja" href="{SITE}{out_ja}">
+<link rel="alternate" hreflang="en" href="{SITE}{out_en}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}">
 <link rel="stylesheet" href="{{r}}assets/style.css">
@@ -386,3 +387,7 @@ def redirect(old, new):
 
 redirect("desci-ftc-tokyo", "en/" + EN_DIR[FTC])
 redirect("descitokyo2023", CONF)
+
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+    f"<url><loc>{SITE}{u}</loc></url>\n" for p in EN_DIR for u in (f"{p}/" if p else "", "en/" + (f"{EN_DIR[p]}/" if p else ""))) + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
