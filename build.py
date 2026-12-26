@@ -6,6 +6,8 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+# GitHub Pagesの「Enforce HTTPS」が保存できないため、httpで開かれたらブラウザ側でhttpsへ移す
+HTTPS_JS = '<script>if(location.protocol==="http:"&&location.hostname==="desci-tokyo.jp")location.replace("https:"+location.href.slice(5))</script>'
 SITE = "https://desci-tokyo.jp/"
 YT = "https://www.youtube.com/"
 FTC, CONF, HIST, MISSION = "desci-ftc-tokyo-ja", "descitokyo-conference-2023", "desci-history", "mission"
@@ -344,6 +346,7 @@ def page(path, title, desc, body):
 <html lang="{LANG}">
 <head>
 <meta charset="utf-8">
+{HTTPS_JS}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -381,7 +384,7 @@ def redirect(old, new):
     """以前の公式サイトの URL から、対応する新しいページへ送る。"""
     out = ROOT / old / "index.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><title>DeSci Tokyo</title><meta name="robots" content="noindex">\n'
+    out.write_text(f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8">{HTTPS_JS}<title>DeSci Tokyo</title><meta name="robots" content="noindex">\n'
                    f'<meta http-equiv="refresh" content="0; url=../{new}/"></head><body><p><a href="../{new}/">DeSci Tokyo</a></p></body></html>\n', encoding="utf-8")
 
 
